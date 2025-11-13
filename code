@@ -1,0 +1,29 @@
+class Solution {
+    public:
+        bool isValid(string s) {
+            stack<char> st;
+            for (int i = 0; i<s.length(); i++){
+                char c = s[i];
+                
+                if(c == '(' || c =='{'|| c == '['){
+                    st.push(c);
+                }
+            
+                else if(c == ')' || c == '}' || c == ']'){
+                    if(st.empty()){ return false; }
+
+                    char out = st.top();
+                    st.pop();
+
+                    if(c == ')' && out != '('  || c == '}' && out != '{'
+                     || c == ']' && out != '['){
+                        return false;
+                     }
+                }
+            }
+            return st.empty();
+    }
+};
+
+
+// push it into a stack until then pop it and if stack is empty by the end bc of pairs then its correct if not then bool = false, meaning theres still an unmatched element
